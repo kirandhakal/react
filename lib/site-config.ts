@@ -1,14 +1,14 @@
-const fallbackUrl = "http://localhost:3000";
+const fallbackUrl = "http://localhost:5173";
 
 export const siteConfig = {
-  name: process.env.NEXT_PUBLIC_SITE_NAME ?? "Universal Starter",
+  name: import.meta.env.VITE_SITE_NAME ?? "Universal React Starter",
   description:
-    "A frontend-first Next.js starter with accessible components, design tokens, animation, dark mode, and production-ready SEO.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? fallbackUrl,
+    "A frontend-first React starter with accessible components, design tokens, animation, dark mode, and practical defaults.",
+  url: import.meta.env.VITE_SITE_URL ?? fallbackUrl,
   locale: "en_US",
   creator: "Your team",
   keywords: [
-    "Next.js starter",
+    "React starter",
     "React",
     "TypeScript",
     "Tailwind CSS",

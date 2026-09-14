@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Blocks, Menu } from "lucide-react";
 import { navigation, siteConfig } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -7,7 +7,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
       <div className="container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex min-w-0 items-center gap-2 font-semibold" aria-label={`${siteConfig.name} home`}>
+        <Link to="/" className="flex min-w-0 items-center gap-2 font-semibold" aria-label={`${siteConfig.name} home`}>
           <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground">
             <Blocks className="size-4" aria-hidden="true" />
           </span>
@@ -15,7 +15,7 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+            <Link key={item.href} to={item.href} className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
               {item.label}
             </Link>
           ))}
@@ -27,7 +27,7 @@ export function SiteHeader() {
               <span className="sr-only">Open navigation</span>
             </summary>
             <nav aria-label="Mobile navigation" className="absolute right-0 top-12 z-50 grid w-48 gap-1 rounded-lg border bg-background p-2 shadow-lg">
-              {navigation.map((item) => <Link key={item.href} href={item.href} className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">{item.label}</Link>)}
+              {navigation.map((item) => <Link key={item.href} to={item.href} className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">{item.label}</Link>)}
             </nav>
           </details>
           <ThemeToggle />
